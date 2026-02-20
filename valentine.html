@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Valentine ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 42px;
+        }
+
+        .message {
+            font-size: 20px;
+            margin: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin: 40px;
+            font-size: 18px;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        /* Popup */
+        #popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            color: #ff4d6d;
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        #popup button {
+            margin-top: 10px;
+            padding: 5px 15px;
+            border: none;
+            background: #ff4d6d;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Valentine's Day, My Love ❤️</h1>
+
+    <div class="message">
+        You are my favorite person in the whole world.  
+        Every memory with you is my favorite memory.  
+        Click our pictures 💕
+    </div>
+
+    <!-- MUSIC (You must replace VIDEO_ID) -->
+    <iframe width="0" height="0"
+        src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID"
+        frameborder="0" allow="autoplay">
+    </iframe>
+
+    <div class="gallery">
+        <img src="1.jpg" onclick="showLove()">
+        <img src="2.jpg" onclick="showLove()">
+        <img src="3.jpg" onclick="showLove()">
+        <img src="4.jpg" onclick="showLove()">
+        <img src="5.jpg" onclick="showLove()">
+        <img src="6.jpg" onclick="showLove()">
+        <img src="7.jpg" onclick="showLove()">
+        <img src="8.jpg" onclick="showLove()">
+        <img src="9.jpg" onclick="showLove()">
+        <img src="10.jpg" onclick="showLove()">
+        <img src="11.jpg" onclick="showLove()">
+        <img src="12.jpg" onclick="showLove()">
+        <img src="13.jpg" onclick="showLove()">
+        <img src="14.jpg" onclick="showLove()">
+        <img src="15.jpg" onclick="showLove()">
+        <img src="16.jpg" onclick="showLove()">
+        <img src="17.jpg" onclick="showLove()">
+        <img src="18.jpg" onclick="showLove()">
+        <img src="19.jpg" onclick="showLove()">
+        <img src="20.jpg" onclick="showLove()">
+        <img src="21.jpg" onclick="showLove()">
+        <img src="22.jpg" onclick="showLove()">
+        <img src="23.jpg" onclick="showLove()">
+        <img src="24.jpg" onclick="showLove()">
+    </div>
+
+    <div id="popup">
+        You are my forever ❤️  
+        <br>
+        <button onclick="closeLove()">Close</button>
+    </div>
+
+    <footer>
+        I love you more every single day 💖
+    </footer>
+
+    <script>
+        function showLove() {
+            document.getElementById("popup").style.display = "block";
+        }
+
+        function closeLove() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        // Floating hearts generator
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 500);
+    </script>
+
+</body>
+</html>
